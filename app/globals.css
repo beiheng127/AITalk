@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  /* Light mode */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f7f8;
+  --bg-sidebar: #171717;
+  --bg-sidebar-hover: #2a2a2a;
+  --bg-sidebar-active: #333333;
+  --bg-input: #ffffff;
+  --bg-user-bubble: #2563eb;
+  --bg-ai-bubble: #ffffff;
+  --text-primary: #0d0d0d;
+  --text-secondary: #6b6b6b;
+  --text-sidebar: #ececec;
+  --text-sidebar-muted: #8e8e8e;
+  --border-color: #e5e7eb;
+  --border-sidebar: #2a2a2a;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+}
+
+.dark {
+  --bg-primary: #212121;
+  --bg-secondary: #2a2a2a;
+  --bg-sidebar: #171717;
+  --bg-sidebar-hover: #2a2a2a;
+  --bg-sidebar-active: #333333;
+  --bg-input: #2a2a2a;
+  --bg-user-bubble: #2563eb;
+  --bg-ai-bubble: #2a2a2a;
+  --text-primary: #ececec;
+  --text-secondary: #8e8e8e;
+  --text-sidebar: #ececec;
+  --text-sidebar-muted: #6b6b6b;
+  --border-color: #383838;
+  --border-sidebar: #2a2a2a;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 隐藏 Next.js 调试工具 */
+#devtools-indicator, .nextjs-toast {
+  display: none !important;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b4b4b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b6b6b;
+}
+
+/* 侧边栏滚动条隐藏 */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fadeIn { animation: fadeIn 0.25s ease-out; }
+.animate-slideInLeft { animation: slideInLeft 0.25s ease-out; }
+.animate-slideInRight { animation: slideInRight 0.25s ease-out; }
+.animate-scaleIn { animation: scaleIn 0.2s ease-out; }
+.animate-spin-slow { animation: spin-slow 3s linear infinite; }
+
+/* 打字指示器 */
+.typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Markdown 样式 */
+.markdown-body {
+  word-wrap: break-word;
+  line-height: 1.7;
+  font-size: 0.9375rem;
+}
+
+.markdown-body p {
+  margin: 0.6em 0;
+}
+
+.markdown-body p:first-child { margin-top: 0; }
+.markdown-body p:last-child { margin-bottom: 0; }
+
+.markdown-body pre {
+  margin: 1em 0;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+  border-radius: 0.5rem;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 1.5em 0;
+}
+
+/* 代码内联 */
+.markdown-body code:not(pre code) {
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+}
+
+/* 流式输入光标 */
+.streaming-cursor::after {
+  content: '▋';
+  display: inline-block;
+  animation: blink 0.8s step-end infinite;
+  margin-left: 1px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* 骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, #2a2a2a 25%, #333 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+}
+
+/* 输入框自动高度 */
+.auto-textarea {
+  resize: none;
+  overflow-y: hidden;
+  min-height: 28px;
+}
+
+/* 消息操作按钮 */
+.message-actions {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.message-group:hover .message-actions {
+  opacity: 1;
+}
+
+/* 侧边栏 */
+.sidebar-item {
+  transition: background 0.15s ease;
+}
